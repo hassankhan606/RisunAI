@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Risun AI</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 3D Effects Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+    
+    <style>
+        .signup-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .signup-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--depth-4);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .signup-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .signup-logo i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .signup-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .signup-subtitle {
+            color: var(--text-muted);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            transition: var(--transition-normal);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+        
+        .strength-meter {
+            height: 4px;
+            background: var(--bg-secondary);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--danger-color);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .strength-fill.good {
+            background: var(--accent-color);
+        }
+        
+        .strength-fill.strong {
+            background: var(--secondary-color);
+        }
+        
+        .strength-fill.very-strong {
+            background: var(--primary-color);
+        }
+        
+        .strength-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        
+        .terms-agreement {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .terms-checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        .terms-checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .terms-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .terms-text a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .signup-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            margin-bottom: 1.5rem;
+        }
+        
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+        
+        .signup-btn:active {
+            transform: translateY(0);
+        }
+        
+        .divider {
+            text-align: center;
+            position: relative;
+            margin: 2rem 0;
+            color: var(--text-muted);
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+        
+        .divider span {
+            background: var(--bg-card);
+            padding: 0 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-signup {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+        
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .login-link {
+            text-align: center;
+            color: var(--text-muted);
+        }
+        
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .signup-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            transition: var(--transition-normal);
+        }
+        
+        .step.active .step-icon {
+            background: var(--primary-gradient);
+            border-color: var(--primary-color);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        .step.active .step-label {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: slideUp 0.4s ease-out;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-btn.next {
+            background: var(--primary-gradient);
+            color: white;
+        }
+        
+        .nav-btn.next:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+        
+        @media (max-width: 576px) {
+            .signup-card {
+                padding: 2rem;
+            }
+            
+            .social-signup {
+                flex-direction: column;
+            }
+            
+            .progress-steps {
+                margin-bottom: 2rem;
+            }
+            
+            .step-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark-mountain">
+    <!-- 3D Background -->
+    <div id="bg3d-container"></div>
+    
+    <!-- Signup Container -->
+    <div class="signup-container">
+        <!-- Animated Particles -->
+        <div class="signup-particles" id="particles"></div>
+        
+        <!-- Signup Card -->
+        <div class="signup-card animate-slide-up">
+            <!-- Progress Steps -->
+            <div class="progress-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span class="step-label">Account</span>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <span class="step-label">Security</span>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <span class="step-label">Preferences</span>
+                </div>
+            </div>
+            
+            <div class="signup-header">
+                <div class="signup-logo">
+                    <i class="fas fa-brain"></i>
+                    <div>
+                        <h1 class="signup-title">Join Risun AI</h1>
+                        <p class="signup-subtitle">Start your journey into the future</p>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="signupForm">
+                <!-- Step 1: Account Details -->
+                <div class="form-step active" id="step1">
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="John Smith" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" id="username" class="form-control" placeholder="@username" required>
+                        <small class="text-muted">This will be your unique identifier</small>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Security -->
+                <div class="form-step" id="step2">
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <div style="position: relative;">
+                            <input type="password" id="password" class="form-control" placeholder="Create a strong password" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-meter">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Password strength: Very weak</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="confirmPassword">Confirm Password</label>
+                        <div style="position: relative;">
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Re-enter your password" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="text-danger" id="passwordMatch" style="display: none; font-size: 0.875rem; margin-top: 0.5rem;">
+                            <i class="fas fa-exclamation-circle"></i> Passwords don't match
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Preferences -->
+                <div class="form-step" id="step3">
+                    <div class="form-group">
+                        <label class="form-label">Preferred Theme</label>
+                        <div class="theme-options" style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <div class="theme-option" data-theme="dark-mountain" style="flex: 1;">
+                                <div class="theme-preview" style="height: 60px; background: linear-gradient(135deg, #0a0a0f, #1e1e2d); border-radius: 8px; border: 2px solid var(--border-color); cursor: pointer; transition: var(--transition-normal);"></div>
+                                <div style="text-align: center; margin-top: 0.5rem; font-size: 0.875rem;">Dark Mountain</div>
+                            </div>
+                            <div class="theme-option" data-theme="sun-rising" style="flex: 1;">
+                                <div class="theme-preview" style="height: 60px; background: linear-gradient(135deg, #0f172a, #334155); border-radius: 8px; border: 2px solid var(--border-color); cursor: pointer; transition: var(--transition-normal);"></div>
+                                <div style="text-align: center; margin-top: 0.5rem; font-size: 0.875rem;">Sun Rising</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">AI Personality</label>
+                        <select id="aiPersonality" class="form-control">
+                            <option value="professional">Professional & Precise</option>
+                            <option value="friendly">Friendly & Helpful</option>
+                            <option value="creative">Creative & Imaginative</option>
+                            <option value="technical">Technical & Detailed</option>
+                        </select>
+                    </div>
+                    
+                    <div class="terms-agreement">
+                        <div class="terms-checkbox" id="termsCheckbox"></div>
+                        <div class="terms-text">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I understand that Risun AI may use my data to improve the service.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="nav-btn prev" id="prevBtn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" class="nav-btn next" id="nextBtn">
+                        Continue <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" class="signup-btn" id="submitBtn" style="display: none;">
+                        <span id="signupText">Create Account</span>
+                        <div id="signupLoading" class="loading-dots" style="display: none;">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="divider">
+                <span>or sign up with</span>
+            </div>
+            
+            <div class="social-signup">
+                <button type="button" class="social-btn" id="googleSignup">
+                    <i class="fab fa-google"></i>
+                    <span>Google</span>
+                </button>
+                <button type="button" class="social-btn" id="githubSignup">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </button>
+                <button type="button" class="social-btn" id="microsoftSignup">
+                    <i class="fab fa-microsoft"></i>
+                    <span>Microsoft</span>
+                </button>
+            </div>
+            
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign in</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <script>
+        class SignupFlow {
+            constructor() {
+                this.currentStep = 1;
+                this.totalSteps = 3;
+                this.formData = {};
+                this.init();
+            }
+            
+            init() {
+                // Password toggle
+                document.getElementById('togglePassword').addEventListener('click', this.togglePasswordVisibility.bind(this, 'password'));
+                document.getElementById('toggleConfirmPassword').addEventListener('click', this.togglePasswordVisibility.bind(this, 'confirmPassword'));
+                
+                // Password strength checker
+                document.getElementById('password').addEventListener('input', this.checkPasswordStrength.bind(this));
+                document.getElementById('confirmPassword').addEventListener('input', this.checkPasswordMatch.bind(this));
+                
+                // Terms checkbox
+                document.getElementById('termsCheckbox').addEventListener('click', this.toggleTerms.bind(this));
+                
+                // Theme selection
+                document.querySelectorAll('.theme-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        document.querySelectorAll('.theme-option .theme-preview').forEach(p => {
+                            p.style.borderColor = 'var(--border-color)';
+                        });
+                        option.querySelector('.theme-preview').style.borderColor = 'var(--primary-color)';
+                        this.formData.theme = option.getAttribute('data-theme');
+                    });
+                });
+                
+                // Navigation buttons
+                document.getElementById('nextBtn').addEventListener('click', this.nextStep.bind(this));
+                document.getElementById('prevBtn').addEventListener('click', this.prevStep.bind(this));
+                
+                // Form submission
+                document.getElementById('signupForm').addEventListener('submit', this.submitForm.bind(this));
+                
+                // Social signups
+                document.getElementById('googleSignup').addEventListener('click', () => this.socialSignup('google'));
+                document.getElementById('githubSignup').addEventListener('click', () => this.socialSignup('github'));
+                document.getElementById('microsoftSignup').addEventListener('click', () => this.socialSignup('microsoft'));
+                
+                // Set default theme
+                document.querySelector('.theme-option[data-theme="dark-mountain"] .theme-preview').style.borderColor = 'var(--primary-color)';
+                this.formData.theme = 'dark-mountain';
+                
+                // Create particles
+                this.createParticles();
+            }
+            
+            togglePasswordVisibility(fieldId) {
+                const input = document.getElementById(fieldId);
+                const icon = document.getElementById(`toggle${fieldId.charAt(0).toUpperCase() + fieldId.slice(1)}`).querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.className = 'fas fa-eye-slash';
+                } else {
+                    input.type = 'password';
+                    icon.className = 'fas fa-eye';
+                }
+            }
+            
+            checkPasswordStrength() {
+                const password = document.getElementById('password').value;
+                const strengthFill = document.getElementById('strengthFill');
+                const strengthText = document.getElementById('strengthText');
+                
+                let strength = 0;
+                let text = 'Very weak';
+                
+                // Check password strength
+                if (password.length >= 8) strength += 25;
+                if (/[A-Z]/.test(password)) strength += 25;
+                if (/[0-9]/.test(password)) strength += 25;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+                
+                // Update strength meter
+                strengthFill.style.width = `${strength}%`;
+                
+                // Update strength text and color
+                if (strength < 50) {
+                    strengthFill.className = 'strength-fill';
+                    text = 'Weak';
+                } else if (strength < 75) {
+                    strengthFill.className = 'strength-fill good';
+                    text = 'Good';
+                } else if (strength < 100) {
+                    strengthFill.className = 'strength-fill strong';
+                    text = 'Strong';
+                } else {
+                    strengthFill.className = 'strength-fill very-strong';
+                    text = 'Very strong';
+                }
+                
+                strengthText.textContent = `Password strength: ${text}`;
+            }
+            
+            checkPasswordMatch() {
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const matchWarning = document.getElementById('passwordMatch');
+                
+                if (confirmPassword && password !== confirmPassword) {
+                    matchWarning.style.display = 'block';
+                } else {
+                    matchWarning.style.display = 'none';
+                }
+            }
+            
+            toggleTerms() {
+                const checkbox = document.getElementById('termsCheckbox');
+                checkbox.classList.toggle('checked');
+            }
+            
+            nextStep() {
+                if (!this.validateStep(this.currentStep)) {
+                    return;
+                }
+                
+                // Save step data
+                this.saveStepData(this.currentStep);
+                
+                // Move to next step
+                this.currentStep++;
+                this.updateUI();
+            }
+            
+            prevStep() {
+                this.currentStep--;
+                this.updateUI();
+            }
+            
+            validateStep(step) {
+                switch(step) {
+                    case 1:
+                        const name = document.getElementById('fullName').value;
+                        const email = document.getElementById('email').value;
+                        const username = document.getElementById('username').value;
+                        
+                        if (!name || !email || !username) {
+                            this.showError('Please fill in all fields');
+                            return false;
+                        }
+                        
+                        if (!this.validateEmail(email)) {
+                            this.showError('Please enter a valid email address');
+                            return false;
+                        }
+                        
+                        return true;
+                        
+                    case 2:
+                        const password = document.getElementById('password').value;
+                        const confirmPassword = document.getElementById('confirmPassword').value;
+                        
+                        if (!password || !confirmPassword) {
+                            this.showError('Please fill in all fields');
+                            return false;
+                        }
+                        
+                        if (password !== confirmPassword) {
+                            this.showError('Passwords do not match');
+                            return false;
+                        }
+                        
+                        if (password.length < 8) {
+                            this.showError('Password must be at least 8 characters long');
+                            return false;
+                        }
+                        
+                        return true;
+                        
+                    case 3:
+                        const termsChecked = document.getElementById('termsCheckbox').classList.contains('checked');
+                        
+                        if (!termsChecked) {
+                            this.showError('Please agree to the terms and conditions');
+                            return false;
+                        }
+                        
+                        return true;
+                }
+            }
+            
+            validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            saveStepData(step) {
+                switch(step) {
+                    case 1:
+                        this.formData.name = document.getElementById('fullName').value;
+                        this.formData.email = document.getElementById('email').value;
+                        this.formData.username = document.getElementById('username').value;
+                        break;
+                    case 2:
+                        this.formData.password = document.getElementById('password').value;
+                        break;
+                    case 3:
+                        this.formData.aiPersonality = document.getElementById('aiPersonality').value;
+                        break;
+                }
+            }
+            
+            updateUI() {
+                // Update steps
+                document.querySelectorAll('.step').forEach(step => {
+                    const stepNum = parseInt(step.getAttribute('data-step'));
+                    if (stepNum === this.currentStep) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
+                });
+                
+                // Update form steps
+                document.querySelectorAll('.form-step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                document.getElementById(`step${this.currentStep}`).classList.add('active');
+                
+                // Update buttons
+                const prevBtn = document.getElementById('prevBtn');
+                const nextBtn = document.getElementById('nextBtn');
+                const submitBtn = document.getElementById('submitBtn');
+                
+                if (this.currentStep === 1) {
+                    prevBtn.style.display = 'none';
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                } else if (this.currentStep === this.totalSteps) {
+                    prevBtn.style.display = 'inline-block';
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                } else {
+                    prevBtn.style.display = 'inline-block';
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                }
+            }
+            
+            async submitForm(e) {
+                e.preventDefault();
+                
+                if (!this.validateStep(this.currentStep)) {
+                    return;
+                }
+                
+                this.saveStepData(this.currentStep);
+                
+                // Show loading state
+                this.setLoading(true);
+                
+                try {
+                    // Simulate API call
+                    const response = await this.mockAPICall('/auth/signup', this.formData);
+                    
+                    if (response.success) {
+                        // Store auth data
+                        if (window.auth) {
+                            window.auth.setAuth(response.token, response.user, true);
+                        } else {
+                            localStorage.setItem('risun-auth-token', response.token);
+                            localStorage.setItem('risun-auth-user', JSON.stringify(response.user));
+                        }
+                        
+                        // Show success message
+                        this.showNotification('Account created successfully!', 'success');
+                        
+                        // Redirect to onboarding
+                        setTimeout(() => {
+                            window.location.href = 'onboarding.html';
+                        }, 1500);
+                    } else {
+                        throw new Error(response.message || 'Signup failed');
+                    }
+                } catch (error) {
+                    this.showNotification(error.message, 'error');
+                } finally {
+                    this.setLoading(false);
+                }
+            }
+            
+            async socialSignup(provider) {
+                this.showNotification(`Signing up with ${provider}...`, 'info');
+                
+                try {
+                    const response = await this.mockAPICall(`/auth/${provider}/signup`, {});
+                    
+                    if (response.success) {
+                        if (window.auth) {
+                            window.auth.setAuth(response.token, response.user, true);
+                        }
+                        
+                        this.showNotification(`Account created with ${provider}`, 'success');
+                        
+                        setTimeout(() => {
+                            window.location.href = 'onboarding.html';
+                        }, 1500);
+                    }
+                } catch (error) {
+                    this.showNotification(`${provider} signup failed`, 'error');
+                }
+            }
+            
+            async mockAPICall(endpoint, data) {
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Mock response
+                return {
+                    success: true,
+                    token: 'signup-mock-token',
+                    user: {
+                        id: Date.now(),
+                        name: data.name,
+                        email: data.email,
+                        username: data.username,
+                        theme: data.theme || 'dark-mountain',
+                        aiPersonality: data.aiPersonality || 'professional',
+                        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${data.name || 'User'}`
+                    }
+                };
+            }
+            
+            setLoading(loading) {
+                const signupText = document.getElementById('signupText');
+                const signupLoading = document.getElementById('signupLoading');
+                const submitBtn = document.getElementById('submitBtn');
+                
+                if (signupText && signupLoading && submitBtn) {
+                    if (loading) {
+                        signupText.style.display = 'none';
+                        signupLoading.style.display = 'inline-flex';
+                        submitBtn.disabled = true;
+                    } else {
+                        signupText.style.display = 'inline';
+                        signupLoading.style.display = 'none';
+                        submitBtn.disabled = false;
+                    }
+                }
+            }
+            
+            showError(message) {
+                this.showNotification(message, 'error');
+                
+                // Shake current step
+                const currentStep = document.getElementById(`step${this.currentStep}`);
+                currentStep.classList.add('shake');
+                setTimeout(() => currentStep.classList.remove('shake'), 500);
+            }
+            
+            showNotification(message, type) {
+                if (typeof window.showNotification === 'function') {
+                    window.showNotification(message, type);
+                } else {
+                    alert(`${type.toUpperCase()}: ${message}`);
+                }
+            }
+            
+            createParticles() {
+                const container = document.getElementById('particles');
+                const particleCount = 30;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    
+                    const size = Math.random() * 3 + 1;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    particle.style.opacity = Math.random() * 0.5 + 0.2;
+                    
+                    const duration = Math.random() * 10 + 10;
+                    particle.style.animation = `float ${duration}s ease-in-out infinite`;
+                    
+                    container.appendChild(particle);
+                }
+            }
+        }
+        
+        // Initialize signup flow
+        document.addEventListener('DOMContentLoaded', () => {
+            window.signupFlow = new SignupFlow();
+        });
+    </script>
+</body>
+</html>

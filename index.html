@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risun AI | The Future of Intelligence</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts - Futuristic Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- 3D Effects Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/logos/risun-logo.svg">
+</head>
+<body class="theme-dark-mountain">
+    <!-- 3D Background Container -->
+    <div id="bg3d-container"></div>
+    
+    <!-- Main Content -->
+    <div class="container-fluid">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-transparent">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="brand-logo">
+                        <i class="fas fa-brain"></i>
+                        <span class="logo-text">RISUN AI</span>
+                        <sup class="version-badge">2099</sup>
+                    </div>
+                </a>
+                <div class="navbar-nav ms-auto">
+                    <a href="login.html" class="nav-link btn-login">Login</a>
+                    <a href="signup.html" class="nav-link btn-signup">Get Started</a>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <div class="hero-content">
+                            <div class="tagline animate-float">
+                                <span class="tag-icon">🚀</span>
+                                <span>NEXT-GENERATION AI EXPERIENCE</span>
+                            </div>
+                            <h1 class="hero-title">
+                                Intelligence <span class="gradient-text">Redefined</span> for the Future
+                            </h1>
+                            <p class="hero-subtitle">
+                                Experience the world's most advanced AI assistant with real-time knowledge, 
+                                immersive 3D environments, and seamless multi-modal interaction.
+                            </p>
+                            <div class="hero-cta">
+                                <a href="signup.html" class="btn-primary-3d">
+                                    <span>Start Free Trial</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                                <a href="#features" class="btn-secondary-3d">
+                                    <span>Explore Features</span>
+                                    <i class="fas fa-compass"></i>
+                                </a>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="stat-item">
+                                    <div class="stat-value">99.9%</div>
+                                    <div class="stat-label">Accuracy</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">0.2s</div>
+                                    <div class="stat-label">Response Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value">∞</div>
+                                    <div class="stat-label">Knowledge</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="hero-visual">
+                            <div class="floating-card card-1">
+                                <div class="card-content">
+                                    <i class="fas fa-bolt"></i>
+                                    <h4>Real-time Analysis</h4>
+                                    <p>Instant processing with quantum algorithms</p>
+                                </div>
+                            </div>
+                            <div class="floating-card card-2">
+                                <div class="card-content">
+                                    <i class="fas fa-globe"></i>
+                                    <h4>Global Knowledge</h4>
+                                    <p>Access to all human knowledge</p>
+                                </div>
+                            </div>
+                            <div class="floating-card card-3">
+                                <div class="card-content">
+                                    <i class="fas fa-layer-group"></i>
+                                    <h4>3D Immersion</h4>
+                                    <p>Fully interactive environments</p>
+                                </div>
+                            </div>
+                            <div class="ai-orb">
+                                <div class="orb-core"></div>
+                                <div class="orb-ring ring-1"></div>
+                                <div class="orb-ring ring-2"></div>
+                                <div class="orb-ring ring-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Preview -->
+        <section id="features" class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Revolutionary <span class="gradient-text">Features</span></h2>
+                    <p class="section-subtitle">Designed for the year 2099 and beyond</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>Neural Chat</h3>
+                            <p>Conversational AI with emotional intelligence and contextual understanding beyond human capability.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <h3>Live Knowledge</h3>
+                            <p>Real-time access to global information, news, and data streams with intelligent synthesis.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>Immersive Themes</h3>
+                            <p>Dynamic 3D environments that adapt to your conversation topics and personal preferences.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="brand-logo">
+                            <i class="fas fa-brain"></i>
+                            <span class="logo-text">RISUN AI</span>
+                        </div>
+                        <p class="footer-text">The future of artificial intelligence, today.</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p class="copyright">&copy; 2099 Risun AI Technologies. All rights reserved.</p>
+                        <div class="theme-switcher">
+                            <button class="theme-btn" data-theme="dark-mountain">
+                                <i class="fas fa-mountain"></i>
+                            </button>
+                            <button class="theme-btn active" data-theme="sun-rising">
+                                <i class="fas fa-sun"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/themes.js"></script>
+</body>
+</html>

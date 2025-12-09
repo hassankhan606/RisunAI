@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started | Risun AI</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/themes.css">
+    
+    <style>
+        .onboarding-container {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .onboarding-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 80px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            z-index: 100;
+        }
+        
+        .onboarding-logo {
+            margin-bottom: 3rem;
+        }
+        
+        .onboarding-logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .progress-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: auto;
+        }
+        
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            position: relative;
+        }
+        
+        .progress-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.2);
+        }
+        
+        .progress-dot.completed {
+            background: var(--secondary-color);
+        }
+        
+        .progress-dot:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: calc(100% + 10px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            border: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+        
+        .onboarding-main {
+            margin-left: 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .onboarding-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: var(--depth-4);
+            position: relative;
+        }
+        
+        .onboarding-step {
+            display: none;
+        }
+        
+        .onboarding-step.active {
+            display: block;
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        .step-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .step-icon i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .step-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .step-subtitle {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .step-content {
+            margin-bottom: 3rem;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition-normal);
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-item h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-item p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+        
+        .option-card:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .option-card.selected {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+        
+        .option-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+        
+        .option-icon i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .option-title {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .option-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+        
+        .checkbox-group:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+            position: relative;
+        }
+        
+        .checkbox.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-color);
+            font-size: 12px;
+        }
+        
+        .checkbox-label {
+            flex: 1;
+        }
+        
+        .checkbox-label h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .checkbox-label p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+        
+        .demo-chat {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .chat-message {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chat-message:last-child {
+            margin-bottom: 0;
+        }
+        
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .message-avatar i {
+            font-size: 0.875rem;
+            color: white;
+        }
+        
+        .message-content {
+            flex: 1;
+        }
+        
+        .message-bubble {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1rem;
+            position: relative;
+        }
+        
+        .message-bubble::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 12px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 8px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .message-text {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .typing-indicator {
+            display: inline-flex;
+            gap: 4px;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+        
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        .onboarding-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+        }
+        
+        .skip-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+        
+        .skip-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+        
+        .next-btn {
+            padding: 0.75rem 2rem;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow-primary);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            width: 25%;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        
+        .welcome-animation {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .welcome-orb {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+        
+        .orb-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            filter: blur(10px);
+            opacity: 0.8;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .orb-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .ring-1 {
+            width: 70px;
+            height: 70px;
+            animation: rotate 10s linear infinite;
+        }
+        
+        .ring-2 {
+            width: 100px;
+            height: 100px;
+            animation: rotate 15s linear infinite reverse;
+        }
+        
+        @media (max-width: 768px) {
+            .onboarding-sidebar {
+                width: 60px;
+            }
+            
+            .onboarding-main {
+                margin-left: 60px;
+                padding: 1rem;
+            }
+            
+            .onboarding-card {
+                padding: 2rem;
+            }
+            
+            .step-title {
+                font-size: 2rem;
+            }
+            
+            .feature-grid,
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="theme-dark-mountain">
+    <!-- Onboarding Container -->
+    <div class="onboarding-container">
+        <!-- Sidebar -->
+        <div class="onboarding-sidebar">
+            <div class="onboarding-logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            
+            <div class="progress-dots">
+                <div class="progress-dot active" data-step="1" data-tooltip="Welcome"></div>
+                <div class="progress-dot" data-step="2" data-tooltip="Features"></div>
+                <div class="progress-dot" data-step="3" data-tooltip="Preferences"></div>
+                <div class="progress-dot" data-step="4" data-tooltip="Get Started"></div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="onboarding-main">
+            <div class="onboarding-card">
+                <!-- Step 1: Welcome -->
+                <div class="onboarding-step active" id="step1">
+                    <div class="step-header">
+                        <div class="welcome-animation">
+                            <div class="welcome-orb">
+                                <div class="orb-core"></div>
+                                <div class="orb-ring ring-1"></div>
+                                <div class="orb-ring ring-2"></div>
+                            </div>
+                        </div>
+                        <h1 class="step-title">Welcome to Risun AI</h1>
+                        <p class="step-subtitle">Your journey into the future of artificial intelligence begins here</p>
+                    </div>
+                    
+                    <div class="step-content">
+                        <p>Risun AI is more than just an assistant—it's your partner in exploring knowledge, creativity, and productivity. Together, we'll redefine what's possible with artificial intelligence.</p>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <i class="fas fa-bolt"></i>
+                                <h4>Lightning Fast</h4>
+                                <p>Get instant answers to any question</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-infinity"></i>
+                                <h4>Limitless Knowledge</h4>
+                                <p>Access the world's information</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-robot"></i>
+                                <h4>AI Companion</h4>
+                                <p>Your intelligent partner</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-palette"></i>
+                                <h4>Beautiful Design</h4>
+                                <p>Immersive 3D interface</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 25%"></div>
+                    </div>
+                    
+                    <div class="onboarding-footer">
+                        <button class="skip-btn" id="skipAll">Skip All</button>
+                        <button class="next-btn" data-next="2">
+                            Get Started <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Features -->
+                <div class="onboarding-step" id="step2">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h1 class="step-title">Explore Features</h1>
+                        <p class="step-subtitle">Discover what makes Risun AI revolutionary</p>
+                    </div>
+                    
+                    <div class="step-content">
+                        <div class="demo-chat">
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="message-text">What's special about Risun AI?</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="message-text">Risun AI offers real-time knowledge synthesis, contextual understanding, multi-modal interaction, and personalized assistance that adapts to your needs.</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="message-text">Show me some key features</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="typing-indicator">
+                                            <div class="typing-dot"></div>
+                                            <div class="typing-dot"></div>
+                                            <div class="typing-dot"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="option-grid">
+                            <div class="option-card" data-feature="chat">
+                                <div class="option-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h4 class="option-title">Neural Chat</h4>
+                                <p class="option-desc">Intelligent conversations</p>
+                            </div>
+                            
+                            <div class="option-card" data-feature="news">
+                                <div class="option-icon">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <h4 class="option-title">Live News</h4>
+                                <p class="option-desc">Real-time updates</p>
+                            </div>
+                            
+                            <div class="option-card" data-feature="creative">
+                                <div class="option-icon">
+                                    <i class="fas fa-paint-brush"></i>
+                                </div>
+                                <h4 class="option-title">Creative Tools</h4>
+                                <p class="option-desc">Art & content creation</p>
+                            </div>
+                            
+                            <div class="option-card" data-feature="research">
+                                <div class="option-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <h4 class="option-title">Research</h4>
+                                <p class="option-desc">Deep analysis</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%"></div>
+                    </div>
+                    
+                    <div class="onboarding-footer">
+                        <button class="skip-btn prev-btn" data-prev="1">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="next-btn" data-next="3">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Preferences -->
+                <div class="onboarding-step" id="step3">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h1 class="step-title">Personalize Your Experience</h1>
+                        <p class="step-subtitle">Customize Risun AI to match your style and needs</p>
+                    </div>
+                    
+                    <div class="step-content">
+                        <div class="input-group">
+                            <label class="input-label">How do you plan to use Risun AI?</label>
+                            <select class="form-control" id="useCase">
+                                <option value="work">Work & Productivity</option>
+                                <option value="learning">Learning & Research</option>
+                                <option value="creative">Creative Projects</option>
+                                <option value="personal">Personal Assistant</option>
+                                <option value="all">All of the above</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Select your preferred AI personality</label>
+                            <div class="option-grid">
+                                <div class="option-card" data-personality="professional">
+                                    <div class="option-icon">
+                                        <i class="fas fa-suitcase"></i>
+                                    </div>
+                                    <h4 class="option-title">Professional</h4>
+                                    <p class="option-desc">Formal & precise</p>
+                                </div>
+                                
+                                <div class="option-card" data-personality="friendly">
+                                    <div class="option-icon">
+                                        <i class="fas fa-smile"></i>
+                                    </div>
+                                    <h4 class="option-title">Friendly</h4>
+                                    <p class="option-desc">Warm & helpful</p>
+                                </div>
+                                
+                                <div class="option-card" data-personality="creative">
+                                    <div class="option-icon">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <h4 class="option-title">Creative</h4>
+                                    <p class="option-desc">Imaginative & bold</p>
+                                </div>
+                                
+                                <div class="option-card" data-personality="technical">
+                                    <div class="option-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <h4 class="option-title">Technical</h4>
+                                    <p class="option-desc">Detailed & analytical</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label class="input-label">Notification preferences</label>
+                            <div class="checkbox-group" data-notification="updates">
+                                <div class="checkbox"></div>
+                                <div class="checkbox-label">
+                                    <h4>Product Updates</h4>
+                                    <p>Get notified about new features and improvements</p>
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-group" data-notification="news">
+                                <div class="checkbox"></div>
+                                <div class="checkbox-label">
+                                    <h4>News Alerts</h4>
+                                    <p>Receive breaking news on topics you care about</p>
+                                </div>
+                            </div>
+                            
+                            <div class="checkbox-group" data-notification="tips">
+                                <div class="checkbox"></div>
+                                <div class="checkbox-label">
+                                    <h4>Tips & Tricks</h4>
+                                    <p>Learn how to get the most out of Risun AI</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    
+                    <div class="onboarding-footer">
+                        <button class="skip-btn prev-btn" data-prev="2">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="next-btn" data-next="4">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Get Started -->
+                <div class="onboarding-step" id="step4">
+                    <div class="step-header">
+                        <div class="step-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h1 class="step-title">Ready to Launch</h1>
+                        <p class="step-subtitle">You're all set to experience the future of AI</p>
+                    </div>
+                    
+                    <div class="step-content">
+                        <div class="demo-chat">
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="message-text">Hello! I'm Risun AI, your intelligent assistant for the future. I'm ready to help you explore knowledge, create amazing things, and accomplish your goals. What would you like to start with?</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="message-text">What can you help me with?</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <div class="message-text">I can help with research, writing, coding, creative projects, learning, productivity, and much more. Try asking me anything!</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <i class="fas fa-question"></i>
+                                <h4>Ask Anything</h4>
+                                <p>Get answers to any question</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                                <h4>Create Content</h4>
+                                <p>Generate text, code, and more</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-chart-line"></i>
+                                <h4>Analyze Data</h4>
+                                <p>Process and visualize information</p>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-globe"></i>
+                                <h4>Stay Updated</h4>
+                                <p>Access latest news and trends</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+                    
+                    <div class="onboarding-footer">
+                        <button class="skip-btn prev-btn" data-prev="3">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="next-btn" id="completeOnboarding">
+                            Launch Risun AI <i class="fas fa-rocket"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/onboarding.js"></script>
+    
+    <script>
+        // Initialize onboarding
+        document.addEventListener('DOMContentLoaded', () => {
+            window.onboarding = new OnboardingFlow();
+        });
+    </script>
+</body>
+</html>

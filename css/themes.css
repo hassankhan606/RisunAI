@@ -1,0 +1,179 @@
+/* Risun AI - Theme System */
+/* Dynamic 3D Theme Styles */
+
+/* Dark Mountain Theme (Default) */
+.theme-dark-mountain {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #15151f;
+    --bg-tertiary: #1e1e2d;
+    --bg-card: rgba(30, 30, 45, 0.8);
+    --bg-overlay: rgba(10, 10, 15, 0.9);
+    
+    --primary-color: #6366f1;
+    --primary-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+    --secondary-color: #10b981;
+    --accent-color: #f59e0b;
+    
+    --border-color: rgba(255, 255, 255, 0.1);
+    
+    /* Background Image */
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        linear-gradient(to bottom, var(--bg-primary), var(--bg-secondary));
+}
+
+.theme-dark-mountain #bg3d-container canvas {
+    filter: contrast(1.2) brightness(0.8);
+}
+
+/* Sun Rising Theme */
+.theme-sun-rising {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --bg-card: rgba(30, 41, 59, 0.8);
+    --bg-overlay: rgba(15, 23, 42, 0.9);
+    
+    --primary-color: #f59e0b;
+    --primary-gradient: linear-gradient(135deg, #f59e0b, #f97316);
+    --secondary-color: #0ea5e9;
+    --accent-color: #8b5cf6;
+    
+    --border-color: rgba(255, 255, 255, 0.15);
+    
+    /* Background Image with Sun Effect */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(249, 115, 22, 0.2) 0%, transparent 40%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+}
+
+.theme-sun-rising #bg3d-container canvas {
+    filter: sepia(0.3) brightness(1.1);
+}
+
+/* Theme-specific element styles */
+.theme-sun-rising .ai-orb .orb-core {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+}
+
+.theme-sun-rising .floating-card:hover {
+    box-shadow: var(--depth-4), 0 0 30px rgba(245, 158, 11, 0.4);
+}
+
+.theme-sun-rising .btn-primary-3d {
+    box-shadow: var(--depth-3), 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+.theme-sun-rising .tagline {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--primary-color);
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+/* Theme Transition */
+body {
+    transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                background-image 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme Switcher Animation */
+.theme-btn {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-btn.active {
+    transform: scale(1.1);
+}
+
+/* Theme-specific particle colors */
+.theme-sun-rising .particle {
+    background: var(--primary-color);
+}
+
+/* Theme-aware text colors */
+.theme-sun-rising .text-muted {
+    color: #94a3b8 !important;
+}
+
+/* Theme-specific button hover effects */
+.theme-sun-rising .btn-secondary-3d:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+
+/* Theme-specific form styles */
+.theme-sun-rising .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Theme-specific notification colors */
+.theme-sun-rising .notification-success {
+    background: rgba(16, 185, 129, 0.1);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.theme-sun-rising .notification-info {
+    background: rgba(14, 165, 233, 0.1);
+    border-left: 4px solid var(--secondary-color);
+}
+
+/* Theme-specific loading animations */
+.theme-sun-rising .loading-dots span {
+    background: var(--primary-color);
+}
+
+/* Theme-specific tooltip styling */
+.theme-sun-rising .tooltip {
+    background: var(--bg-tertiary);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* Theme-specific scrollbar */
+.theme-sun-rising ::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+}
+
+/* Theme-specific selection color */
+.theme-sun-rising ::selection {
+    background: rgba(245, 158, 11, 0.3);
+}
+
+/* Theme-specific focus rings */
+.theme-sun-rising :focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Theme transition overlay */
+.theme-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-gradient);
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.theme-transition-overlay.active {
+    opacity: 0.3;
+    animation: themePulse 0.6s ease;
+}
+
+@keyframes themePulse {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+    }
+}

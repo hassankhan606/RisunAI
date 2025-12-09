@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | RISUN AI</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/themes.css">
+    <link rel="stylesheet" href="./css/animations.css">
+    <link rel="stylesheet" href="./css/fonts.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="theme-futuristic" data-theme="futuristic">
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">🚀</div>
+            <div class="loading-text">Launching RISUN AI</div>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="loading-hint">Loading your personalized career dashboard...</div>
+        </div>
+    </div>
+    
+    <!-- Main Dashboard Layout -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="logo-icon">🚀</div>
+                    <h2>
+                        <span class="gradient-text">RISUN</span>
+                        <span class="logo-sub">AI</span>
+                    </h2>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span class="toggle-icon">←</span>
+                </button>
+            </div>
+            
+            <!-- User Profile -->
+            <div class="user-profile">
+                <div class="profile-avatar">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%236366f1'/%3E%3Ctext x='50' y='60' font-size='40' text-anchor='middle' fill='white'%3EJD%3C/text%3E%3C/svg%3E" 
+                         alt="Profile" id="userAvatar">
+                </div>
+                <div class="profile-info">
+                    <h3 id="userName">John Doe</h3>
+                    <p class="user-title" id="userTitle">Software Engineer</p>
+                    <div class="user-level">
+                        <span class="level-badge">Level 12</span>
+                        <span class="xp-text">2,450 XP</span>
+                    </div>
+                </div>
+                <button class="profile-edit" id="editProfile">✎</button>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h4 class="nav-title">Core</h4>
+                    <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                        <span class="nav-icon">📊</span>
+                        Dashboard
+                    </a>
+                    <a href="#chat" class="nav-link" data-view="chat">
+                        <span class="nav-icon">💬</span>
+                        AI Chat
+                        <span class="nav-badge">3</span>
+                    </a>
+                    <a href="#career" class="nav-link" data-view="career">
+                        <span class="nav-icon">🎯</span>
+                        Career Path
+                    </a>
+                    <a href="#missions" class="nav-link" data-view="missions">
+                        <span class="nav-icon">✅</span>
+                        Daily Missions
+                        <span class="nav-badge streak">7🔥</span>
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4 class="nav-title">Tools</h4>
+                    <a href="#news" class="nav-link" data-view="news">
+                        <span class="nav-icon">📰</span>
+                        News & Trends
+                    </a>
+                    <a href="#analytics" class="nav-link" data-view="analytics">
+                        <span class="nav-icon">📈</span>
+                        Analytics
+                    </a>
+                    <a href="#games" class="nav-link" data-view="games">
+                        <span class="nav-icon">🎮</span>
+                        Learning Games
+                    </a>
+                    <a href="#focus" class="nav-link" data-view="focus">
+                        <span class="nav-icon">🔍</span>
+                        Focus Mode
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <h4 class="nav-title">Personal</h4>
+                    <a href="#timeline" class="nav-link" data-view="timeline">
+                        <span class="nav-icon">📅</span>
+                        Memory Timeline
+                    </a>
+                    <a href="#badges" class="nav-link" data-view="badges">
+                        <span class="nav-icon">🏆</span>
+                        Badges
+                        <span class="nav-badge">12</span>
+                    </a>
+                    <a href="#reminders" class="nav-link" data-view="reminders">
+                        <span class="nav-icon">⏰</span>
+                        Smart Reminders
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- Quick Stats -->
+            <div class="sidebar-stats">
+                <div class="stat-item">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-details">
+                        <div class="stat-value">7 day streak</div>
+                        <div class="stat-label">Keep going!</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-details">
+                        <div class="stat-value">4.2h today</div>
+                        <div class="stat-label">Learning time</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PRO Upgrade Card -->
+            <div class="pro-card">
+                <div class="pro-icon">⭐</div>
+                <h4>Unlock PRO Features</h4>
+                <p>Advanced analytics, unlimited chat, and more</p>
+                <button class="btn-primary btn-sm" id="upgradeToPro">Upgrade Now</button>
+            </div>
+            
+            <!-- Settings & Logout -->
+            <div class="sidebar-footer">
+                <a href="#settings" class="nav-link" data-view="settings">
+                    <span class="nav-icon">⚙️</span>
+                    Settings
+                </a>
+                <button class="nav-link logout-btn" id="logoutBtn">
+                    <span class="nav-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="top-left">
+                    <button class="menu-btn" id="mobileMenuBtn">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <div class="breadcrumbs">
+                        <span class="breadcrumb">Dashboard</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <span class="breadcrumb active">Overview</span>
+                    </div>
+                </div>
+                
+                <div class="top-center">
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="Ask RISUN AI anything...">
+                        <button class="search-btn">🔍</button>
+                        <div class="search-suggestions">
+                            <div class="suggestion">How to prepare for tech interview?</div>
+                            <div class="suggestion">Latest trends in AI</div>
+                            <div class="suggestion">Skills for 2024</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="top-right">
+                    <button class="top-btn voice-btn" id="voiceBtn" title="Voice Input">
+                        <span class="btn-icon">🎙️</span>
+                    </button>
+                    <button class="top-btn theme-btn" id="themeBtn" title="Change Theme">
+                        <span class="btn-icon">🎨</span>
+                    </button>
+                    <button class="top-btn notification-btn" id="notificationBtn" title="Notifications">
+                        <span class="btn-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="top-btn focus-btn" id="focusBtn" title="Focus Mode">
+                        <span class="btn-icon">🔍</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Dashboard Views Container -->
+            <div class="views-container" id="viewsContainer">
+                <!-- Dashboard View -->
+                <div class="dashboard-view active" data-view="dashboard">
+                    <!-- Welcome Section -->
+                    <section class="welcome-section">
+                        <div class="welcome-content">
+                            <h1>Good morning, <span id="welcomeName">John</span>! <span class="welcome-emoji">👋</span></h1>
+                            <p class="welcome-subtitle">Your career growth is <span class="growth-percent">+15%</span> this month. Keep it up!</p>
+                            
+                            <div class="welcome-metrics">
+                                <div class="metric-card">
+                                    <div class="metric-icon">🚀</div>
+                                    <div class="metric-details">
+                                        <div class="metric-value">12</div>
+                                        <div class="metric-label">Skills Improved</div>
+                                    </div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon">🎯</div>
+                                    <div class="metric-details">
+                                        <div class="metric-value">85%</div>
+                                        <div class="metric-label">Goal Progress</div>
+                                    </div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon">🔥</div>
+                                    <div class="metric-details">
+                                        <div class="metric-value">7</div>
+                                        <div class="metric-label">Day Streak</div>
+                                    </div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon">⭐</div>
+                                    <div class="metric-details">
+                                        <div class="metric-value">8/10</div>
+                                        <div class="metric-label">Daily Missions</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="welcome-visual">
+                            <!-- Welcome image (image3.jpg) -->
+                            <div class="welcome-image" style="background-image: url('./assets/images/image3.jpg');"></div>
+                            <div class="welcome-overlay">
+                                <div class="daily-quote">
+                                    <div class="quote-icon">💡</div>
+                                    <p>"The only way to do great work is to love what you do."</p>
+                                    <small>- Steve Jobs</small>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Quick Actions -->
+                    <section class="quick-actions">
+                        <h2 class="section-title">Quick Actions</h2>
+                        <div class="actions-grid">
+                            <button class="action-card" data-action="chat">
+                                <span class="action-icon">💬</span>
+                                <span class="action-text">Ask AI Assistant</span>
+                            </button>
+                            <button class="action-card" data-action="mission">
+                                <span class="action-icon">✅</span>
+                                <span class="action-text">Daily Mission</span>
+                            </button>
+                            <button class="action-card" data-action="analytics">
+                                <span class="action-icon">📈</span>
+                                <span class="action-text">View Analytics</span>
+                            </button>
+                            <button class="action-card" data-action="game">
+                                <span class="action-icon">🎮</span>
+                                <span class="action-text">Play Learning Game</span>
+                            </button>
+                            <button class="action-card" data-action="focus">
+                                <span class="action-icon">🔍</span>
+                                <span class="action-text">Start Focus Mode</span>
+                            </button>
+                            <button class="action-card" data-action="news">
+                                <span class="action-icon">📰</span>
+                                <span class="action-text">Read News</span>
+                            </button>
+                        </div>
+                    </section>
+                    
+                    <!-- AI Chat Preview -->
+                    <section class="chat-preview">
+                        <div class="section-header">
+                            <h2 class="section-title">AI Assistant</h2>
+                            <button class="btn-outline btn-sm" id="openFullChat">Open Full Chat</button>
+                        </div>
+                        
+                        <div class="preview-chat" id="previewChat">
+                            <div class="chat-message ai">
+                                <div class="message-avatar">AI</div>
+                                <div class="message-content">
+                                    <p>Hi John! I have some career insights for you today:</p>
+                                    <ul>
+                                        <li>Your Python skills improved by 25% this week</li>
+                                        <li>3 new job opportunities match your profile</li>
+                                        <li>Complete the "System Design" mission for 200 XP</li>
+                                    </ul>
+                                    <p>What would you like to work on?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-preview">
+                            <input type="text" placeholder="Ask AI something..." id="previewChatInput">
+                            <button class="send-btn" id="previewChatSend">➤</button>
+                        </div>
+                    </section>
+                    
+                    <!-- News & Trends -->
+                    <section class="news-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Trending News</h2>
+                            <button class="btn-text" id="refreshNews">🔄 Refresh</button>
+                        </div>
+                        
+                        <div class="news-grid" id="newsGrid">
+                            <!-- News cards will be populated by JavaScript -->
+                        </div>
+                    </section>
+                    
+                    <!-- Career Progress -->
+                    <section class="progress-section">
+                        <h2 class="section-title">Your Career Progress</h2>
+                        <div class="progress-cards">
+                            <div class="progress-card">
+                                <h3>Software Engineering Path</h3>
+                                <div class="progress-bar-large">
+                                    <div class="progress-fill" style="width: 65%"></div>
+                                </div>
+                                <div class="progress-stats">
+                                    <span>65% Complete</span>
+                                    <span>12/18 Skills</span>
+                                </div>
+                            </div>
+                            <div class="progress-card">
+                                <h3>Leadership Development</h3>
+                                <div class="progress-bar-large">
+                                    <div class="progress-fill" style="width: 30%"></div>
+                                </div>
+                                <div class="progress-stats">
+                                    <span>30% Complete</span>
+                                    <span>3/10 Skills</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Other views will be loaded dynamically -->
+            </div>
+            
+            <!-- Bottom Bar (Mobile) -->
+            <nav class="bottom-nav" id="bottomNav">
+                <a href="#dashboard" class="bottom-nav-link active" data-view="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="#chat" class="bottom-nav-link" data-view="chat">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Chat</span>
+                </a>
+                <a href="#missions" class="bottom-nav-link" data-view="missions">
+                    <span class="nav-icon">✅</span>
+                    <span class="nav-text">Missions</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                <a href="#games" class="bottom-nav-link" data-view="games">
+                    <span class="nav-icon">🎮</span>
+                    <span class="nav-text">Games</span>
+                </a>
+                <a href="#profile" class="bottom-nav-link" data-view="profile">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-text">Profile</span>
+                </a>
+            </nav>
+        </main>
+        
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="notification-header">
+                <h3>Notifications</h3>
+                <button class="close-btn" id="closeNotifications">×</button>
+            </div>
+            <div class="notification-list" id="notificationList">
+                <!-- Notifications will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Quick Settings Panel -->
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-header">
+                <h3>Quick Settings</h3>
+                <button class="close-btn" id="closeSettings">×</button>
+            </div>
+            <div class="settings-content">
+                <div class="setting-group">
+                    <h4>Themes</h4>
+                    <div class="theme-options">
+                        <button class="theme-option" data-theme="sunrise">
+                            <span class="theme-icon">🌅</span>
+                            Sunrise
+                        </button>
+                        <button class="theme-option" data-theme="moon">
+                            <span class="theme-icon">🌙</span>
+                            Moon
+                        </button>
+                        <button class="theme-option" data-theme="futuristic">
+                            <span class="theme-icon">🚀</span>
+                            Futuristic
+                        </button>
+                        <button class="theme-option" data-theme="cosmic">
+                            <span class="theme-icon">🌌</span>
+                            Cosmic
+                        </button>
+                        <button class="theme-option" data-theme="ice">
+                            <span class="theme-icon">🧊</span>
+                            Ice
+                        </button>
+                        <button class="theme-option" data-theme="fire">
+                            <span class="theme-icon">🔥</span>
+                            Fire
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h4>Features</h4>
+                    <label class="switch-label">
+                        <input type="checkbox" id="toggleVoice" checked>
+                        <span class="switch-slider"></span>
+                        Voice Input/Output
+                    </label>
+                    <label class="switch-label">
+                        <input type="checkbox" id="toggleFocus" checked>
+                        <span class="switch-slider"></span>
+                        Focus Mode
+                    </label>
+                    <label class="switch-label">
+                        <input type="checkbox" id="toggleNotifications" checked>
+                        <span class="switch-slider"></span>
+                        Push Notifications
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <h4>Language</h4>
+                    <select class="language-select" id="languageSelect">
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="ja">日本語</option>
+                        <option value="zh">中文</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript Files -->
+    <script src="./js/main.js" type="module"></script>
+    <script src="./js/db.js" type="module"></script>
+    <script src="./js/ui.js" type="module"></script>
+    <script src="./js/sidebar.js" type="module"></script>
+    <script src="./js/chat.js" type="module"></script>
+    <script src="./js/analytics.js" type="module"></script>
+    <script src="./js/gamification.js" type="module"></script>
+    <script src="./js/voice.js" type="module"></script>
+    <script src="./js/notifications.js" type="module"></script>
+    <script src="./js/helpers.js" type="module"></script>
+    
+    <!-- Dashboard Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading
+            setTimeout(() => {
+                document.getElementById('loadingScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loadingScreen').style.display = 'none';
+                }, 300);
+            }, 1500);
+            
+            // View switching
+            const navLinks = document.querySelectorAll('.nav-link, .bottom-nav-link');
+            const viewsContainer = document.getElementById('viewsContainer');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const view = this.dataset.view;
+                    
+                    // Update active states
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update breadcrumbs
+                    document.querySelector('.breadcrumb.active').textContent = 
+                        this.textContent.trim().split('\n')[0];
+                    
+                    // Load view (in production, this would load dynamically)
+                    const allViews = document.querySelectorAll('.dashboard-view');
+                    allViews.forEach(v => v.classList.remove('active'));
+                    
+                    const targetView = document.querySelector(`[data-view="${view}"]`);
+                    if (targetView) {
+                        targetView.classList.add('active');
+                    } else {
+                        // Create a placeholder view if it doesn't exist
+                        const placeholder = document.createElement('div');
+                        placeholder.className = 'dashboard-view';
+                        placeholder.dataset.view = view;
+                        placeholder.innerHTML = `
+                            <div class="view-placeholder">
+                                <div class="placeholder-icon">🚀</div>
+                                <h2>${view.charAt(0).toUpperCase() + view.slice(1)} View</h2>
+                                <p>This feature is coming soon!</p>
+                            </div>
+                        `;
+                        viewsContainer.appendChild(placeholder);
+                        placeholder.classList.add('active');
+                    }
+                    
+                    // Close sidebar on mobile
+                    if (window.innerWidth < 768) {
+                        document.getElementById('sidebar').classList.remove('active');
+                    }
+                });
+            });
+            
+            // Sidebar toggle
+            document.getElementById('sidebarToggle').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('collapsed');
+                this.querySelector('.toggle-icon').textContent = 
+                    document.getElementById('sidebar').classList.contains('collapsed') ? '→' : '←';
+            });
+            
+            // Mobile menu
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+            
+            // Theme button
+            document.getElementById('themeBtn').addEventListener('click', function() {
+                document.getElementById('settingsPanel').classList.toggle('active');
+            });
+            
+            // Notification button
+            document.getElementById('notificationBtn').addEventListener('click', function() {
+                document.getElementById('notificationPanel').classList.toggle('active');
+            });
+            
+            // Close buttons
+            document.getElementById('closeSettings').addEventListener('click', function() {
+                document.getElementById('settingsPanel').classList.remove('active');
+            });
+            
+            document.getElementById('closeNotifications').addEventListener('click', function() {
+                document.getElementById('notificationPanel').classList.remove('active');
+            });
+            
+            // Voice button
+            document.getElementById('voiceBtn').addEventListener('click', function() {
+                alert('Voice input activated! Speak now...');
+                // In production, this would trigger voice recognition
+            });
+            
+            // Focus button
+            document.getElementById('focusBtn').addEventListener('click', function() {
+                document.body.classList.toggle('focus-mode');
+                this.classList.toggle('active');
+                alert('Focus mode ' + (document.body.classList.contains('focus-mode') ? 'activated' : 'deactivated'));
+            });
+            
+            // Quick action buttons
+            document.querySelectorAll('.action-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const action = this.dataset.action;
+                    alert(`Starting ${action}...`);
+                    // In production, this would trigger the corresponding action
+                });
+            });
+            
+            // Populate news grid
+            const newsGrid = document.getElementById('newsGrid');
+            const sampleNews = [
+                { title: "AI Job Market Grows 40% in 2024", source: "TechCrunch", time: "2h ago", category: "Trending" },
+                { title: "Remote Work Skills in Demand", source: "Forbes", time: "5h ago", category: "Career" },
+                { title: "New Python 3.12 Features Released", source: "Python.org", time: "1d ago", category: "Tech" },
+                { title: "Soft Skills Now Valued 2x More", source: "Harvard Business", time: "2d ago", category: "Development" }
+            ];
+            
+            sampleNews.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                newsCard.innerHTML = `
+                    <div class="news-category">${news.category}</div>
+                    <h4>${news.title}</h4>
+                    <div class="news-meta">
+                        <span>${news.source}</span>
+                        <span>•</span>
+                        <span>${news.time}</span>
+                    </div>
+                    <button class="news-read">Read →</button>
+                `;
+                newsGrid.appendChild(newsCard);
+            });
+            
+            // Populate notifications
+            const notificationList = document.getElementById('notificationList');
+            const sampleNotifications = [
+                { text: "Daily mission 'Interview Prep' is ready!", time: "10 min ago", unread: true },
+                { text: "Your skill 'React' improved by 15%", time: "1 hour ago", unread: true },
+                { text: "New career opportunity: Senior AI Engineer", time: "3 hours ago", unread: false },
+                { text: "Weekly analytics report is ready", time: "1 day ago", unread: false }
+            ];
+            
+            sampleNotifications.forEach(notif => {
+                const notifItem = document.createElement('div');
+                notifItem.className = `notification-item ${notif.unread ? 'unread' : ''}`;
+                notifItem.innerHTML = `
+                    <div class="notif-content">
+                        <p>${notif.text}</p>
+                        <small>${notif.time}</small>
+                    </div>
+                    ${notif.unread ? '<div class="notif-dot"></div>' : ''}
+                `;
+                notificationList.appendChild(notifItem);
+            });
+            
+            // Theme selection
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const theme = this.dataset.theme;
+                    document.body.dataset.theme = theme;
+                    document.body.className = `theme-${theme}`;
+                    document.getElementById('settingsPanel').classList.remove('active');
+                });
+            });
+            
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('Are you sure you want to logout?')) {
+                    localStorage.removeItem('risun_user');
+                    window.location.href = 'index.html';
+                }
+            });
+            
+            // Upgrade to PRO
+            document.getElementById('upgradeToPro').addEventListener('click', function() {
+                alert('Redirecting to PRO upgrade page...');
+                // In production, this would show payment modal
+            });
+            
+            // Preview chat functionality
+            document.getElementById('previewChatSend').addEventListener('click', sendPreviewMessage);
+            document.getElementById('previewChatInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') sendPreviewMessage();
+            });
+            
+            function sendPreviewMessage() {
+                const input = document.getElementById('previewChatInput');
+                const message = input.value.trim();
+                if (!message) return;
+                
+                const previewChat = document.getElementById('previewChat');
+                const userMsg = document.createElement('div');
+                userMsg.className = 'chat-message user';
+                userMsg.innerHTML = `
+                    <div class="message-avatar">You</div>
+                    <div class="message-content">
+                        <p>${message}</p>
+                    </div>
+                `;
+                previewChat.appendChild(userMsg);
+                
+                input.value = '';
+                
+                // Simulate AI response
+                setTimeout(() => {
+                    const responses = [
+                        "That's a great question! Based on your career goals, I'd recommend focusing on system design patterns first.",
+                        "I can help with that! Let me create a personalized learning plan for you.",
+                        "Interesting! Here are 3 actionable steps you can take this week to improve in that area."
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    
+                    const aiMsg = document.createElement('div');
+                    aiMsg.className = 'chat-message ai';
+                    aiMsg.innerHTML = `
+                        <div class="message-avatar">AI</div>
+                        <div class="message-content">
+                            <p>${randomResponse}</p>
+                        </div>
+                    `;
+                    previewChat.appendChild(aiMsg);
+                    previewChat.scrollTop = previewChat.scrollHeight;
+                }, 1000);
+                
+                previewChat.scrollTop = previewChat.scrollHeight;
+            }
+        });
+    </script>
+</body>
+</html>
