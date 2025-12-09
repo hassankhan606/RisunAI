@@ -588,3 +588,611 @@ p {
         padding: 1.5rem;
     }
 }
+
+/* css/3d-effects.css */
+/* Advanced 3D Theme Effects with Real-time Rendering */
+
+:root {
+    /* Enhanced 3D Variables */
+    --perspective: 1000px;
+    --depth-3d-1: 0 1px 3px rgba(0,0,0,0.12);
+    --depth-3d-2: 0 3px 6px rgba(0,0,0,0.16);
+    --depth-3d-3: 0 10px 20px rgba(0,0,0,0.19);
+    --depth-3d-4: 0 14px 28px rgba(0,0,0,0.25);
+    --depth-3d-5: 0 20px 40px rgba(0,0,0,0.30);
+    
+    /* 3D Transformation Variables */
+    --rotate-x: 0deg;
+    --rotate-y: 0deg;
+    --rotate-z: 0deg;
+    --translate-z: 0px;
+    --skew-x: 0deg;
+    --skew-y: 0deg;
+    
+    /* Light Source Variables */
+    --light-x: 50%;
+    --light-y: 0%;
+    --light-intensity: 0.8;
+    --ambient-light: 0.2;
+    
+    /* Material Properties */
+    --material-roughness: 0.5;
+    --material-metalness: 0.1;
+    --material-clearcoat: 0.5;
+    --material-clearcoat-roughness: 0.1;
+}
+
+/* 3D Container */
+.scene-3d {
+    perspective: var(--perspective);
+    perspective-origin: center;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+/* 3D Card Effects */
+.card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    border-radius: calc(var(--border-radius) * 1.5);
+    background: linear-gradient(
+        145deg,
+        var(--bg-card) 0%,
+        color-mix(in srgb, var(--bg-card) 90%, transparent) 100%
+    );
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.card-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        circle at var(--light-x) var(--light-y),
+        rgba(255, 255, 255, calc(0.1 * var(--light-intensity))) 0%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.card-3d:hover::before {
+    opacity: 1;
+}
+
+.card-3d:hover {
+    transform: 
+        rotateX(calc(var(--rotate-x) * 0.5))
+        rotateY(calc(var(--rotate-y) * 0.5))
+        translateZ(20px);
+    box-shadow: 
+        var(--depth-3d-4),
+        0 0 40px rgba(var(--primary-color-rgb), 0.3);
+}
+
+/* 3D Button Effects */
+.btn-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    border: none;
+    overflow: hidden;
+}
+
+.btn-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    transform: translateX(-100%) rotate(45deg);
+    transition: transform 0.6s ease;
+}
+
+.btn-3d:hover::before {
+    transform: translateX(100%) rotate(45deg);
+}
+
+.btn-3d:active {
+    transform: translateY(2px) scale(0.98);
+}
+
+/* 3D Input Fields */
+.input-3d {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.input-3d:focus {
+    transform: translateZ(10px);
+    border-color: var(--primary-color);
+    box-shadow: 
+        0 0 20px rgba(var(--primary-color-rgb), 0.3),
+        inset 0 0 20px rgba(var(--primary-color-rgb), 0.1);
+}
+
+/* 3D Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transform-style: preserve-3d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transform: translateZ(5px);
+    transition: transform 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    transform: translateZ(10px) scale(1.1);
+}
+
+/* 3D Selection */
+::selection {
+    background: rgba(var(--primary-color-rgb), 0.3);
+    color: white;
+    transform: translateZ(5px);
+}
+
+/* 3D Text Effects */
+.text-3d {
+    text-shadow: 
+        0 1px 0 rgba(0, 0, 0, 0.2),
+        0 2px 0 rgba(0, 0, 0, 0.15),
+        0 3px 0 rgba(0, 0, 0, 0.1),
+        0 4px 0 rgba(0, 0, 0, 0.05),
+        0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.text-3d-light {
+    text-shadow: 
+        0 1px 0 rgba(255, 255, 255, 0.2),
+        0 2px 0 rgba(255, 255, 255, 0.15),
+        0 3px 0 rgba(255, 255, 255, 0.1),
+        0 4px 0 rgba(255, 255, 255, 0.05),
+        0 5px 10px rgba(255, 255, 255, 0.2);
+}
+
+/* 3D Glass Morphism */
+.glass-3d {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.05) 100%
+    );
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transform-style: preserve-3d;
+}
+
+/* 3D Floating Animation */
+@keyframes float3d {
+    0%, 100% {
+        transform: 
+            translateY(0px) 
+            rotateX(0deg) 
+            rotateY(0deg) 
+            translateZ(0px);
+    }
+    25% {
+        transform: 
+            translateY(-10px) 
+            rotateX(5deg) 
+            rotateY(5deg) 
+            translateZ(5px);
+    }
+    50% {
+        transform: 
+            translateY(-5px) 
+            rotateX(-5deg) 
+            rotateY(-5deg) 
+            translateZ(10px);
+    }
+    75% {
+        transform: 
+            translateY(-8px) 
+            rotateX(3deg) 
+            rotateY(-3deg) 
+            translateZ(5px);
+    }
+}
+
+.float-3d {
+    animation: float3d 6s ease-in-out infinite;
+}
+
+/* 3D Parallax Effect */
+.parallax-container {
+    perspective: 1px;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform-style: preserve-3d;
+}
+
+.parallax-layer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform-style: preserve-3d;
+}
+
+.parallax-layer-base {
+    transform: translateZ(0);
+}
+
+.parallax-layer-back {
+    transform: translateZ(-1px) scale(2);
+}
+
+.parallax-layer-deep {
+    transform: translateZ(-2px) scale(3);
+}
+
+/* 3D Grid System */
+.grid-3d {
+    display: grid;
+    transform-style: preserve-3d;
+    gap: 20px;
+    perspective: 1000px;
+}
+
+.grid-item-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.grid-item-3d:hover {
+    transform: translateZ(20px) rotateY(5deg);
+}
+
+/* 3D Navigation */
+.nav-3d {
+    transform-style: preserve-3d;
+}
+
+.nav-item-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+.nav-item-3d::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0) translateZ(10px);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.nav-item-3d:hover::after {
+    transform: scaleX(1) translateZ(10px);
+    transform-origin: left;
+}
+
+/* 3D Modal */
+.modal-3d {
+    transform-style: preserve-3d;
+    animation: modalEnter3d 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes modalEnter3d {
+    from {
+        opacity: 0;
+        transform: 
+            rotateX(20deg) 
+            translateY(50px) 
+            translateZ(-100px) 
+            scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: 
+            rotateX(0deg) 
+            translateY(0) 
+            translateZ(0) 
+            scale(1);
+    }
+}
+
+/* 3D Loading Spinner */
+.spinner-3d {
+    width: 60px;
+    height: 60px;
+    transform-style: preserve-3d;
+    animation: spin3d 1.5s linear infinite;
+}
+
+@keyframes spin3d {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(720deg) rotateZ(360deg);
+    }
+}
+
+.spinner-3d div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 4px solid transparent;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    transform-style: preserve-3d;
+}
+
+.spinner-3d div:nth-child(1) {
+    transform: rotateY(60deg);
+}
+
+.spinner-3d div:nth-child(2) {
+    transform: rotateY(120deg);
+}
+
+.spinner-3d div:nth-child(3) {
+    transform: rotateY(180deg);
+}
+
+/* 3D Progress Bar */
+.progress-3d {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.progress-fill-3d {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-radius: 4px;
+    transform-origin: left;
+    transform: scaleX(0) translateZ(5px);
+    animation: progress3d 2s ease-in-out infinite alternate;
+}
+
+@keyframes progress3d {
+    0% {
+        transform: scaleX(0.3) translateZ(5px);
+        filter: brightness(1);
+    }
+    100% {
+        transform: scaleX(1) translateZ(5px);
+        filter: brightness(1.5);
+    }
+}
+
+/* 3D Tooltip */
+.tooltip-3d {
+    position: absolute;
+    background: var(--bg-card);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    transform-style: preserve-3d;
+    animation: tooltip3d 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    z-index: 1000;
+}
+
+@keyframes tooltip3d {
+    from {
+        opacity: 0;
+        transform: translateY(10px) translateZ(-20px) rotateX(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(0) rotateX(0deg);
+    }
+}
+
+/* 3D Notification */
+.notification-3d {
+    transform-style: preserve-3d;
+    animation: notification3d 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes notification3d {
+    0% {
+        opacity: 0;
+        transform: 
+            translateX(100%) 
+            rotateY(90deg) 
+            translateZ(-50px);
+    }
+    70% {
+        transform: 
+            translateX(-10%) 
+            rotateY(-10deg) 
+            translateZ(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: 
+            translateX(0) 
+            rotateY(0deg) 
+            translateZ(0);
+    }
+}
+
+/* 3D Theme Transitions */
+.theme-transition-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    pointer-events: none;
+    transform-style: preserve-3d;
+}
+
+.theme-transition-3d::before,
+.theme-transition-3d::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 50%;
+    background: var(--primary-gradient);
+    transform-origin: center;
+    transform-style: preserve-3d;
+}
+
+.theme-transition-3d::before {
+    top: 0;
+    animation: themeTransitionTop 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+}
+
+.theme-transition-3d::after {
+    bottom: 0;
+    animation: themeTransitionBottom 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+}
+
+@keyframes themeTransitionTop {
+    0% {
+        transform: translateY(-100%) rotateX(0deg);
+    }
+    100% {
+        transform: translateY(0) rotateX(20deg);
+    }
+}
+
+@keyframes themeTransitionBottom {
+    0% {
+        transform: translateY(100%) rotateX(0deg);
+    }
+    100% {
+        transform: translateY(0) rotateX(-20deg);
+    }
+}
+
+/* 3D Background Patterns */
+.bg-pattern-3d {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+.bg-grid-3d {
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg);
+}
+
+.bg-dots-3d {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg) translateZ(-100px);
+}
+
+.bg-waves-3d {
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(255, 255, 255, 0.1) 10px,
+            rgba(255, 255, 255, 0.1) 20px
+        );
+    transform: perspective(500px) rotateX(45deg) translateZ(-50px);
+}
+
+/* 3D Responsive Adjustments */
+@media (max-width: 768px) {
+    :root {
+        --perspective: 500px;
+    }
+    
+    .card-3d:hover {
+        transform: translateZ(10px);
+    }
+    
+    .float-3d {
+        animation: float3d 8s ease-in-out infinite;
+    }
+}
+
+/* 3D Performance Optimizations */
+@media (prefers-reduced-motion: reduce) {
+    .card-3d,
+    .btn-3d,
+    .input-3d,
+    .grid-item-3d,
+    .nav-item-3d {
+        transition: none;
+        animation: none;
+    }
+    
+    .float-3d,
+    .spinner-3d,
+    .progress-fill-3d {
+        animation: none;
+    }
+}
+
+/* 3D Print Styles */
+@media print {
+    .scene-3d,
+    .card-3d,
+    .btn-3d {
+        transform: none !important;
+        box-shadow: none !important;
+    }
+    
+    .glass-3d {
+        background: white;
+        backdrop-filter: none;
+        border: 1px solid #ddd;
+    }
+}
